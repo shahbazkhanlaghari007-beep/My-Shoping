@@ -204,7 +204,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   message.textContent="Your order has been received. Our team will contact you soon. Delivery: 3–6 days.";
  }catch(error){
   console.error(error);
-  message.textContent="Order could not be saved. Please check your connection or contact the store.";
+  message.textContent="Order Error: " + error.message;
  }
  button.disabled=false;
  button.textContent="Place Order";
