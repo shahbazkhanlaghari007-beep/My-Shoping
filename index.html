@@ -210,5 +210,72 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  button.textContent="Place Order";
 });
 </script>
+<style>
+.thankyou-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 8, 28, 0.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 18px;
+}
+.thankyou-card {
+  background: linear-gradient(145deg, #302044, #492b61);
+  color: white;
+  width: 100%;
+  max-width: 390px;
+  padding: 32px 22px;
+  border-radius: 22px;
+  text-align: center;
+  border: 2px solid #d8b45c;
+  box-shadow: 0 15px 45px rgba(0,0,0,.4);
+}
+.thankyou-card h2 {
+  color: #f1cf79;
+  font-size: 25px;
+}
+.thankyou-card .gold {
+  color: #f1cf79;
+}
+.thankyou-card button {
+  background: #e5c16d;
+  color: #302044;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 30px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+</style>
+
+<div class="thankyou-overlay" id="thankYouPopup">
+  <div class="thankyou-card">
+    <div style="font-size:55px">🎉</div>
+    <h2>Order Successfully Placed!</h2>
+    <p><b>Thank You for Shopping with MyShopping!</b></p>
+    <p class="gold">
+      Aapka order humein mil gaya hai.
+      Hamari team jald aapse rabta karegi.
+    </p>
+    <p>🚚 <b>Delivery: 3–6 Days</b></p>
+    <hr style="border-color:#d8b45c">
+    <p class="gold"><b>Aapka Bharosa,<br>Hamari Pehchan!</b></p>
+    <button onclick="closeThankYouPopup()">Continue Shopping</button>
+  </div>
+</div>
+
+<script>
+function showThankYouPopup() {
+  document.getElementById("thankYouPopup").style.display = "flex";
+}
+
+function closeThankYouPopup() {
+  document.getElementById("thankYouPopup").style.display = "none";
+}
+</script>
+
 </body>
 </html>
