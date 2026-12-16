@@ -197,7 +197,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   const {error}=await db.from("orders").insert([details]);
   if(error) throw error;
 
-  alert("🎉 Order Successfully Placed! Thank you for shopping with MyShopping!");
+  showThankYouPopup();
   quantity=0;
   showCart();
   this.reset();
