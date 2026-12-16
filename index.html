@@ -201,16 +201,21 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  try{
   const {error}=await db.from("orders").insert([details]);
   if(error) throw error;
+  try {
   await emailjs.send("service_eouel1p", "template_opvjram", {
-  customer_name: details.customer_name,
-  customer_phone: details.customer_phone,
-  customer_city: details.customer_city,
-  customer_address: details.customer_address,
-  order_items: details.items.map(item => item.name + " x " + item.quantity).join(", "),
-  total_amount: details.total_amount,
-  payment_method: details.payment_method});
+    customer_name: details.customer_name,
+    customer_phone: details.customer_phone,
+    customer_city: details.customer_city,
+    customer_address: details.customer_address,
+    order_items: details.items.map(item => item.name + " x " + item.quantity).join(", "),
+    total_amount: details.total_amount,
+    payment_method: details.payment_method
+  });
+} catch (emailError) {
+  console.error("Email notification failed:", emailError);
+}
 
-  showThankYouPopup();
+showThankYouPopup();
   quantity=0;
   showCart();
   this.reset();
