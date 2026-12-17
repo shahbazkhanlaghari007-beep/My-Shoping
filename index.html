@@ -17,31 +17,61 @@ button{font:inherit;cursor:pointer}header{background:var(--navy);color:white;pad
 .logo{font-size:25px;font-weight:800}.logo span,footer strong{color:var(--gold)}header button,.hero button{background:var(--gold);color:var(--navy);border:0;padding:11px 17px;border-radius:25px;font-weight:bold}
 .hero{padding:48px 7%;background:linear-gradient(110deg,#101b35,#273653);color:white}.hero small{color:#f3dfad;letter-spacing:3px}.hero h1{font-size:clamp(32px,6vw,52px);margin:16px 0}.hero p{line-height:1.7}.hero button{margin-top:22px}
 .wrap{max-width:1120px;margin:auto;padding:34px 5%}.eyebrow{color:#a77b2d;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}.section-title{font-size:clamp(23px,4vw,30px);margin-bottom:8px;color:var(--navy)}.sub{color:#737987;margin-bottom:22px;line-height:1.6}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.product-card{background:white;border:1px solid #eee9df;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px #1822380d}.product-card img{width:100%;height:300px;object-fit:contain;background:#f4f1eb}.product-card .content{padding:18px}.tag{display:inline-block;background:#f8f0df;color:#8b641f;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:10px}.product-card h3{color:var(--navy);font-size:20px;line-height:1.3}.desc{color:#687080;font-size:13px;line-height:1.6;margin:10px 0}.price{color:#986d22;font-size:25px;font-weight:800;margin:12px 0}.btn{width:100%;padding:13px;border:0;border-radius:9px;font-weight:bold;margin-top:8px}.dark{background:var(--navy);color:white}.gold{background:var(--gold);color:var(--navy)}
+.category-bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+.category-btn{border:1px solid var(--gold);background:white;color:var(--navy);padding:10px 17px;border-radius:24px;font-weight:bold}
+.category-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.product-card{background:white;border:1px solid #eee9df;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px #1822380d}
+.product-card[hidden]{display:none!important}
+.product-card .main-photo{width:100%;height:300px;object-fit:contain;background:#f4f1eb;cursor:zoom-in;display:block}
+.product-card .content{padding:18px}.tag{display:inline-block;background:#f8f0df;color:#8b641f;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:10px}.product-card h3{color:var(--navy);font-size:20px;line-height:1.3}.desc{color:#687080;font-size:13px;line-height:1.6;margin:10px 0}.price{color:#986d22;font-size:25px;font-weight:800;margin:12px 0}.btn{width:100%;padding:13px;border:0;border-radius:9px;font-weight:bold;margin-top:8px}.dark{background:var(--navy);color:white}.gold{background:var(--gold);color:var(--navy)}
+.gallery{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.gallery img{height:75px;width:75px;object-fit:cover;border-radius:8px;border:1px solid #eee;cursor:zoom-in}
 .panel{padding:22px;margin-top:28px;background:white;border:1px solid #eee9df;border-radius:17px}#checkout{display:none}
 input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ddd;border-radius:9px;font-size:15px;background:white}label{font-size:14px;font-weight:bold}
 .cart-line{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px}.qty-btn{border:1px solid #ddd;background:white;border-radius:6px;padding:4px 10px}.total{font-size:22px;color:#9b7126;font-weight:bold;margin:18px 0}.notice{font-size:13px;color:#777;line-height:1.6;margin-top:12px}
-footer{background:var(--navy);color:#ddd;text-align:center;padding:30px;line-height:1.9;margin-top:40px}.thankyou-overlay{position:fixed;inset:0;background:#0f081cbf;display:none;justify-content:center;align-items:center;z-index:999;padding:18px}.thankyou-card{background:#302044;color:white;max-width:390px;padding:30px;border-radius:22px;text-align:center;border:2px solid #d8b45c}.thankyou-card h2{color:#f1cf79}.thankyou-card button{background:#e5c16d;border:0;border-radius:30px;padding:13px 25px;margin-top:18px}
-@media(max-width:600px){.hero{padding:40px 6%}.wrap{padding:28px 4%}.product-card img{height:260px}}
+footer{background:var(--navy);color:#ddd;text-align:center;padding:30px;line-height:1.9;margin-top:40px}.thankyou-overlay,.photo-overlay{position:fixed;inset:0;background:#0f081cbf;display:none;justify-content:center;align-items:center;z-index:999;padding:18px}
+.thankyou-card{background:#302044;color:white;max-width:390px;padding:30px;border-radius:22px;text-align:center;border:2px solid #d8b45c}.thankyou-card h2{color:#f1cf79}.thankyou-card button{background:#e5c16d;border:0;border-radius:30px;padding:13px 25px;margin-top:18px}
+.photo-box{position:relative;max-width:92vw;max-height:88vh}.photo-box img{display:block;max-width:92vw;max-height:82vh;object-fit:contain;background:white;border-radius:10px}
+.photo-close{position:absolute;right:-10px;top:-14px;border:0;border-radius:50%;width:36px;height:36px;background:white;color:var(--navy);font-size:24px;font-weight:bold}
+@media(max-width:600px){.hero{padding:40px 6%}.wrap{padding:28px 4%}.product-card .main-photo{height:260px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card .content{padding:12px}.product-card h3{font-size:16px}.price{font-size:20px}.btn{padding:11px 7px;font-size:13px}.gallery img{height:58px;width:58px}}
+@media(max-width:360px){.products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="logo">My<span>Shopping</span></div><button onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Cart (<span id="cartCount">0</span>)</button></header>
-<section class="hero"><small>WELCOME TO MYSHOPPING</small><h1>Shop Smart,<br>Shop Easy!</h1><p>Thoughtfully selected products, easy ordering and free delivery across Pakistan.</p><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Explore Collection ↓</button></section>
+<section class="hero"><small>WELCOME TO MYSHOPPING</small><h1>Shop Smart,<br>Shop Easy!</h1><p>Thoughtfully selected products for your everyday look and free delivery across Pakistan.</p><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Explore Collection ↓</button></section>
 <main class="wrap" id="shop">
-<div class="eyebrow">Featured collection</div><h2 class="section-title">Our Collection</h2><p class="sub">Discover stylish products for your everyday look.</p>
-<section class="products">
-<article class="product-card" id="product-loafers">
-<img src="1797412141461.jpg" alt="Women's Chunky Platform Loafers">
-<div class="content"><span class="tag">MYSHOPPING PICK</span><h3>Women's Chunky Platform Loafers</h3><p class="desc">Chunky platform loafers with a stylish smart-casual look. Available in black and white; confirm size with our team.</p><div class="price">Rs. 7,199</div><p class="desc">✓ Free delivery across Pakistan · 3–6 days</p><button class="btn dark" onclick="addToCart('loafers')">Add to Cart +</button><button class="btn gold" onclick="buyNow('loafers')">Buy Now</button></div>
+<div class="eyebrow">Shop by category</div><h2 class="section-title">Our Collection</h2><p class="sub">Choose a category to see only those products.</p>
+<nav class="category-bar" aria-label="Product categories">
+<button class="category-btn active" type="button" onclick="filterCategory('all',this)">All Products</button>
+<button class="category-btn" type="button" onclick="filterCategory('clothing',this)">Clothing</button>
+<button class="category-btn" type="button" onclick="filterCategory('shoes',this)">Shoes</button>
+</nav>
+<section class="products" id="productGrid">
+<article class="product-card" data-category="shoes" id="product-loafers">
+<img class="main-photo" src="1797412141461.jpg" alt="Women's Chunky Platform Loafers" onclick="openPhoto(this.src)">
+<div class="content"><span class="tag">SHOES · MYSHOPPING PICK</span><h3>Women's Chunky Platform Loafers</h3><p class="desc">Chunky platform loafers with a stylish smart-casual look. Available in black and white; confirm size with our team.</p><div class="price">Rs. 7,199</div><p class="desc">✓ Free delivery across Pakistan · 3–6 days</p>
+<div class="gallery">
+<img src="1797412140956.jpg" alt="Loafers view 2" onclick="openPhoto(this.src)">
+<img src="1797412141132.jpg" alt="Loafers view 3" onclick="openPhoto(this.src)">
+<img src="1797412141264.jpg" alt="Loafers view 4" onclick="openPhoto(this.src)">
+<img src="1797412141351.jpg" alt="Loafers view 5" onclick="openPhoto(this.src)">
+<img src="1797412141395.jpg" alt="Loafers view 6" onclick="openPhoto(this.src)">
+</div>
+<button class="btn dark" onclick="addToCart('loafers')">Add to Cart +</button><button class="btn gold" onclick="buyNow('loafers')">Buy Now</button></div>
 </article>
-<article class="product-card" id="product-mala lawn">
-<img src="dress-model.jpg" alt="Malai Lawn 3 Piece Dress for Women">
-<div class="content"><span class="tag">NEW ARRIVAL</span><h3>Malai Lawn 3 Piece Dress for Women</h3><p class="desc">Stitched Pakistani ladies suit featuring mirror-work neck and sleeves, farshi shalwar with mirror work, and digital-print chiffon dupatta. Sizes: Medium / Large.</p><div class="price">Rs. 3,761</div><p class="desc">✓ Free delivery across Pakistan · 3–6 days</p><button class="btn dark" onclick="addToCart('dress')">Add to Cart +</button><button class="btn gold" onclick="buyNow('dress')">Buy Now</button><div style="display:flex;gap:8px;margin-top:12px"><img style="height:75px;width:75px;object-fit:cover;border-radius:8px" src="dress-flat-1.jpg" alt="Dress detail"><img style="height:75px;width:75px;object-fit:cover;border-radius:8px" src="dress-flat-2.jpg" alt="Dress detail"></div></div>
+<article class="product-card" data-category="clothing" id="product-mala-lawn">
+<img class="main-photo" src="dress-model.jpg" alt="Malai Lawn 3 Piece Dress for Women" onclick="openPhoto(this.src)">
+<div class="content"><span class="tag">CLOTHING · NEW ARRIVAL</span><h3>Malai Lawn 3 Piece Dress for Women</h3><p class="desc">Stitched Pakistani ladies suit featuring mirror-work neck and sleeves, farshi shalwar with mirror work, and digital-print chiffon dupatta. Sizes: Medium / Large.</p><div class="price">Rs. 3,761</div><p class="desc">✓ Free delivery across Pakistan · 3–6 days</p>
+<div class="gallery"><img src="dress-flat-1.jpg" alt="Dress detail 1" onclick="openPhoto(this.src)"><img src="dress-flat-2.jpg" alt="Dress detail 2" onclick="openPhoto(this.src)"></div>
+<button class="btn dark" onclick="addToCart('dress')">Add to Cart +</button><button class="btn gold" onclick="buyNow('dress')">Buy Now</button></div>
 </article>
-<article class="product-card" id="product-khaddar-black">
-<img src="khaddar-main.jpg" alt="Printed Khaddar Ladies 3-Piece Stitched Suit in Black">
-<div class="content"><span class="tag">WINTER COLLECTION</span><h3>Printed Khaddar Ladies 3-Piece Stitched Suit</h3><p class="desc">Sophisticated black printed khaddar shirt and trouser paired with a printed pashmina wool shawl. Ready to wear for festive occasions and winter wear. Color: Black. Product code: MZ4220200011BTADLS.</p><div class="price">Rs. 8,259</div><p class="desc">✓ Free delivery across Pakistan · 3–6 days<br>Note: Actual color may vary slightly due to lighting and screen settings. Manual measurements may vary by 1–3 cm.</p><button class="btn dark" onclick="addToCart('khaddar')">Add to Cart +</button><button class="btn gold" onclick="buyNow('khaddar')">Buy Now</button><div style="display:flex;gap:8px;margin-top:12px"><img style="height:75px;width:75px;object-fit:cover;border-radius:8px" src="khaddar-view-1.jpg" alt="Khaddar suit view 2"><img style="height:75px;width:75px;object-fit:cover;border-radius:8px" src="khaddar-view-2.jpg" alt="Khaddar suit view 3"></div></div>
+<article class="product-card" data-category="clothing" id="product-khaddar-black">
+<img class="main-photo" src="khaddar-main.jpg" alt="Printed Khaddar Ladies 3-Piece Stitched Suit in Black" onclick="openPhoto(this.src)">
+<div class="content"><span class="tag">CLOTHING · WINTER COLLECTION</span><h3>Printed Khaddar Ladies 3-Piece Stitched Suit</h3><p class="desc">Sophisticated black printed khaddar shirt and trouser paired with a printed pashmina wool shawl. Ready to wear for festive occasions and winter wear. Color: Black. Product code: MZ4220200011BTADLS.</p><div class="price">Rs. 8,259</div><p class="desc">✓ Free delivery across Pakistan · 3–6 days<br>Note: Actual color may vary slightly due to lighting and screen settings. Manual measurements may vary by 1–3 cm.</p>
+<div class="gallery"><img src="khaddar-view-1.jpg" alt="Khaddar suit view 2" onclick="openPhoto(this.src)"><img src="khaddar-view-2.jpg" alt="Khaddar suit view 3" onclick="openPhoto(this.src)"></div>
+<button class="btn dark" onclick="addToCart('khaddar')">Add to Cart +</button><button class="btn gold" onclick="buyNow('khaddar')">Buy Now</button></div>
 </article>
 </section>
 <section class="panel" id="cart"><h2 class="section-title">🛒 Your Shopping Cart</h2><div id="cartItems">Your cart is empty.</div><div class="total" id="total">Total: Rs. 0</div><button class="btn gold" onclick="openCheckout()" id="checkoutBtn" style="display:none">Proceed to Checkout</button></section>
@@ -49,6 +79,7 @@ footer{background:var(--navy);color:#ddd;text-align:center;padding:30px;line-hei
 <form id="orderForm"><label>Full Name</label><input id="customerName" required placeholder="Your full name"><label>Mobile Number</label><input id="customerPhone" required type="tel" placeholder="03XXXXXXXXX"><label>City</label><input id="customerCity" required placeholder="Your city"><label>Complete Delivery Address</label><textarea id="customerAddress" required rows="3" placeholder="House number, street, area"></textarea><label>Payment Method</label><select id="paymentMethod" required><option value="">Select payment method</option><option value="COD">Cash on Delivery</option><option value="JazzCash">JazzCash</option><option value="Easypaisa">Easypaisa</option><option value="Bank Transfer">Bank Transfer</option></select><button class="btn gold" id="orderButton" type="submit">Place Order</button><p class="notice">Online payment gateway is not connected. Manual online payments must be verified separately.</p></form><p class="notice" id="message"></p></section>
 </main>
 <footer><div class="logo">My<span>Shopping</span></div>Shop Smart, Shop Easy!<br>Delivery across Pakistan 🇵🇰<br><strong>Aapka Bharosa, Hamari Pehchan!</strong><br>© 2026 MyShopping. All rights reserved.</footer>
+<div class="photo-overlay" id="photoOverlay" onclick="closePhoto()"><div class="photo-box" onclick="event.stopPropagation()"><button class="photo-close" onclick="closePhoto()" aria-label="Close">×</button><img id="largePhoto" src="" alt="Product photo enlarged"></div></div>
 <div class="thankyou-overlay" id="thankYouPopup"><div class="thankyou-card"><div style="font-size:50px">🎉</div><h2>Order Successfully Placed!</h2><p><b>Thank You for Shopping with MyShopping!</b></p><p>Aapka order humein mil gaya hai. Hamari team jald aapse rabta karegi.</p><p>🚚 Delivery: 3–6 Days</p><button onclick="closeThankYouPopup()">Continue Shopping</button></div></div>
 <script>
 const SUPABASE_URL="https://omidrzgmdgwxnrrdirom.supabase.co";
@@ -60,6 +91,15 @@ const products={
  khaddar:{id:"khaddar",name:"Printed Khaddar Ladies 3-Piece Stitched Suit",price:8259}
 };
 const cart={loafers:0,dress:0,khaddar:0};
+function filterCategory(category,button){
+ document.querySelectorAll(".category-btn").forEach(btn=>btn.classList.remove("active"));
+ button.classList.add("active");
+ document.querySelectorAll(".product-card").forEach(card=>{
+  card.hidden=category!=="all" && card.dataset.category!==category;
+ });
+}
+function openPhoto(src){document.getElementById("largePhoto").src=src;document.getElementById("photoOverlay").style.display="flex"}
+function closePhoto(){document.getElementById("photoOverlay").style.display="none"}
 function money(n){return "Rs. "+Number(n).toLocaleString("en-PK")}
 function addToCart(id){cart[id]++;showCart();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
 function buyNow(id){if(cart[id]===0)cart[id]=1;showCart();openCheckout()}
