@@ -250,6 +250,7 @@ function addToCart() {
 function buyNow() {
   if (quantity === 0) quantity = 1;
   showCart();
+  document.getElementById("checkout").style.display = "block";
   document.getElementById("checkout").scrollIntoView({ behavior: "smooth" });
 }
 
