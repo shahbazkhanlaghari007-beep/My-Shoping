@@ -1,40 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5eee3">
-<meta name="description" content="Shop stylish products at MyShopping. Shop Smart, Shop Easy! Delivery across Pakistan.">
+<meta name="description" content="MyShopping - Shop Smart, Shop Easy! Delivery across Pakistan.">
 <title>MyShopping | Shop Smart, Shop Easy!</title>
 <meta property="og:site_name" content="MyShopping">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MyShopping","alternateName":"MyShopping Shop","url":"https://http.myshoping161.workers.dev/"}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"WuYnJtHjjX4z0nWa1"});</script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}:root{--cream:#f8f2e8;--paper:#fffdf8;--sand:#e8d9c4;--brown:#624329;--deep:#382719;--gold:#b58a4b;--ink:#382f28;--muted:#81766b}
-html{scroll-behavior:smooth}body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}button{font:inherit;cursor:pointer}
-.topbar{background:#382719;color:#fff8ec;padding:9px 5%;display:flex;justify-content:space-around;font:12px Arial,sans-serif}
-header{background:var(--paper);padding:13px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--sand);position:sticky;top:0;z-index:20;gap:15px}
-.logo{font-size:30px;font-weight:bold;color:var(--deep);white-space:nowrap}.logo span,footer strong{color:var(--gold)}
-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.navbtn{border:0;background:transparent;color:var(--deep);padding:10px 12px;font-weight:bold}.navbtn:hover,.navbtn.active{background:var(--brown);color:white;border-radius:3px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#f8f2e8;--paper:#fffdf8;--sand:#e8d9c4;--brown:#624329;--deep:#382719;--gold:#b58a4b;--ink:#382f28;--muted:#81766b}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.topbar{background:var(--deep);color:#fff8ec;padding:9px 5%;display:flex;justify-content:space-around;font:12px Arial}
+header{background:var(--paper);padding:13px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--sand);position:sticky;top:0;z-index:20;gap:12px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:bold;color:var(--deep)}
+.logo span,footer strong{color:var(--gold)}
+nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.navbtn{border:0;background:transparent;color:var(--deep);padding:9px;font-weight:bold}
+.navbtn.active,.navbtn:hover{background:var(--brown);color:white;border-radius:3px}
 .carttop{background:var(--gold);color:white;border:0;padding:11px 15px;border-radius:3px}
-.hero{min-height:370px;display:flex;align-items:center;padding:55px 8%;color:#fffaf2;position:relative;overflow:hidden;background:linear-gradient(90deg,#382719f2 0%,#624329df 48%,#62432935 100%),url('hero-girl.jpg') center right/cover no-repeat}
-.hero-inner{max-width:600px;position:relative;z-index:1}.hero small{color:#ead7b5;letter-spacing:4px;font:bold 11px Arial}.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.04;margin:17px 0;font-weight:500}.hero p{font:15px/1.8 Arial,sans-serif;max-width:470px}.hero button{margin-top:22px;background:#ead7b5;color:#382719;border:0;padding:13px 22px;font-weight:bold;border-radius:3px}
-.wrap{max-width:1200px;margin:auto;padding:43px 5%}.eyebrow{color:var(--gold);font:bold 10px Arial;letter-spacing:3px;text-transform:uppercase;margin-bottom:9px}.section-title{font-size:clamp(27px,4vw,36px);margin-bottom:8px;color:var(--deep);font-weight:500}.sub{color:var(--muted);margin-bottom:22px;font:14px/1.7 Arial}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 28px}.filter-btn{border:1px solid #cbb99e;background:transparent;color:var(--brown);padding:10px 16px;border-radius:2px;font:bold 12px Arial}.filter-btn.active,.filter-btn:hover{background:var(--brown);color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}.product-card{background:var(--paper);border:1px solid #e9dfd1;border-radius:4px;overflow:hidden;box-shadow:0 10px 28px #38291f0c}.product-card>img{width:100%;height:285px;object-fit:contain;background:#f1ece3;padding:10px;cursor:zoom-in}.content{padding:18px}.tag{display:inline-block;background:#f0e5d2;color:#795b36;padding:6px 9px;font:bold 10px Arial;letter-spacing:.7px;margin-bottom:10px}.product-card h3{color:var(--deep);font-size:20px;line-height:1.3;font-weight:500}.desc{color:var(--muted);font:13px/1.65 Arial;margin:9px 0}.price{color:#9a713d;font:bold 24px Georgia;margin:12px 0}.btn{width:100%;padding:12px;border:0;border-radius:2px;font:bold 12px Arial;letter-spacing:.5px;margin-top:8px}.dark{background:var(--brown);color:white}.gold{background:#ead7b5;color:var(--deep);border:1px solid #d8c19c}
-.panel{padding:23px;margin-top:28px;background:var(--paper);border:1px solid #e8ddcf;border-radius:3px}#checkout{display:none}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #dfd4c5;border-radius:2px;font:14px Arial;background:#fffefa;color:var(--ink)}label{font:bold 12px Arial;color:var(--brown)}
-.cart-line{padding:13px 0;border-bottom:1px solid #eee5d9;display:flex;justify-content:space-between;gap:10px;font:14px Arial}.qty-btn{border:1px solid #d9cbb8;background:white;padding:5px 10px;color:var(--brown)}.total{font-size:23px;color:#9a713d;font-weight:bold;margin:17px 0}.notice{font:12px/1.7 Arial;color:var(--muted);margin-top:10px}
-footer{background:var(--deep);color:#e9dfd2;text-align:center;padding:34px 18px;line-height:2;margin-top:40px;font:13px/2 Arial}footer .logo{color:#fffaf2}
-.overlay{position:fixed;inset:0;background:#1d140fc9;display:none;justify-content:center;align-items:center;z-index:999;padding:18px}.popup{background:#fffaf2;color:var(--deep);max-width:390px;padding:30px;border:1px solid var(--gold);text-align:center}.popup h2{color:#8a6537;margin:10px}.popup p{font:14px/1.7 Arial;margin:9px}.popup button{background:var(--gold);color:white;border:0;padding:12px 22px;margin-top:14px}
-.lightbox{position:fixed;inset:0;background:#17110de8;display:none;align-items:center;justify-content:center;z-index:1200;padding:20px}.lightbox img{max-width:94vw;max-height:88vh;object-fit:contain;background:white}.lightbox button{position:absolute;top:15px;right:18px;padding:9px 13px}
-@media(max-width:700px){.topbar{font-size:10px;gap:8px}.topbar span:nth-child(2){display:none}header{flex-wrap:wrap}.logo{font-size:25px}nav{order:3;width:100%;justify-content:center}.navbtn{padding:8px}.hero{min-height:350px;padding:42px 6%;background-position:60% center}.hero h1{font-size:43px}.wrap{padding:32px 4%}.product-card>img{height:260px}}
+.hero{min-height:370px;display:flex;align-items:center;padding:55px 8%;color:#fffaf2;position:relative;overflow:hidden;background:linear-gradient(90deg,#382719ee 0%,#624329c9 45%,#62432930 100%),url('hero-girl.png') center right/cover no-repeat}
+.hero-inner{max-width:600px;position:relative;z-index:1}
+.hero small{color:#ead7b5;letter-spacing:4px;font:bold 11px Arial}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.04;margin:17px 0;font-weight:500}
+.hero p{font:15px/1.8 Arial;max-width:470px}
+.hero button{margin-top:22px;background:#ead7b5;color:#382719;border:0;padding:13px 22px;font-weight:bold}
+.wrap{max-width:1200px;margin:auto;padding:43px 5%}
+.eyebrow{color:var(--gold);font:bold 10px Arial;letter-spacing:3px;text-transform:uppercase;margin-bottom:9px}
+.section-title{font-size:clamp(27px,4vw,36px);margin-bottom:8px;color:var(--deep);font-weight:500}
+.sub{color:var(--muted);margin-bottom:22px;font:14px/1.7 Arial}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 28px}
+.filter-btn{border:1px solid #cbb99e;background:transparent;color:var(--brown);padding:10px 14px;font:bold 12px Arial}
+.filter-btn.active,.filter-btn:hover{background:var(--brown);color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.product-card{background:var(--paper);border:1px solid #e9dfd1;border-radius:4px;overflow:hidden;box-shadow:0 10px 28px #38291f0c}
+.product-card>img{width:100%;height:270px;object-fit:contain;background:#f1ece3;padding:10px;cursor:zoom-in}
+.content{padding:17px}
+.tag{display:inline-block;background:#f0e5d2;color:#795b36;padding:6px 9px;font:bold 10px Arial;margin-bottom:10px}
+.product-card h3{color:var(--deep);font-size:19px;line-height:1.3;font-weight:500}
+.desc{color:var(--muted);font:13px/1.65 Arial;margin:9px 0}
+.price{color:#9a713d;font:bold 23px Georgia;margin:12px 0}
+.btn{width:100%;padding:12px;border:0;margin-top:8px;font:bold 12px Arial}
+.dark{background:var(--brown);color:white}
+.gold{background:#ead7b5;color:var(--deep);border:1px solid #d8c19c}
+.panel{padding:23px;margin-top:28px;background:var(--paper);border:1px solid #e8ddcf}
+#checkout{display:none}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #dfd4c5;font:14px Arial;background:#fffefa;color:var(--ink)}
+label{font:bold 12px Arial;color:var(--brown)}
+.cart-line{padding:13px 0;border-bottom:1px solid #eee5d9;display:flex;justify-content:space-between;gap:10px;font:14px Arial}
+.qty-btn{border:1px solid #d9cbb8;background:white;padding:5px 10px;color:var(--brown)}
+.total{font-size:23px;color:#9a713d;font-weight:bold;margin:17px 0}
+.notice{font:12px/1.7 Arial;color:var(--muted);margin-top:10px}
+footer{background:var(--deep);color:#e9dfd2;text-align:center;padding:34px 18px;line-height:2;margin-top:40px;font:13px/2 Arial}
+footer .logo{color:#fffaf2}
+.overlay{position:fixed;inset:0;background:#1d140fc9;display:none;justify-content:center;align-items:center;z-index:999;padding:18px}
+.popup{background:#fffaf2;color:var(--deep);max-width:390px;padding:30px;border:1px solid var(--gold);text-align:center}
+.popup h2{color:#8a6537;margin:10px}
+.popup p{font:14px/1.7 Arial;margin:9px}
+.popup button{background:var(--gold);color:white;border:0;padding:12px 22px;margin-top:14px}
+.lightbox{position:fixed;inset:0;background:#17110de8;display:none;align-items:center;justify-content:center;z-index:1200;padding:20px}
+.lightbox img{max-width:94vw;max-height:88vh;object-fit:contain;background:white}
+.lightbox button{position:absolute;top:15px;right:18px;padding:9px 13px}
+@media(max-width:700px){
+.topbar{font-size:10px;gap:8px}
+.topbar span:nth-child(2){display:none}
+header{justify-content:center}
+.logo{font-size:25px}
+nav{order:3;width:100%;justify-content:center}
+.navbtn{padding:8px 6px;font-size:12px}
+.hero{min-height:350px;padding:42px 6%;background-position:60% center}
+.hero h1{font-size:43px}
+.wrap{padding:32px 4%}
+.product-card>img{height:250px}
+}
 </style>
 </head>
 <body>
-<div class="topbar"><span>🚚 Delivery Across Pakistan</span><span>◆ Secure Ordering</span><span>☎ Customer Support</span></div>
-<header><div class="logo">My<span>Shopping</span></div><nav aria-label="Main categories">
+<div class="topbar">
+<span>🚚 Delivery Across Pakistan</span>
+<span>◆ Secure Ordering</span>
+<span>☎ Customer Support</span>
+</div>
+
+<header>
+<div class="logo">My<span>Shopping</span></div>
+<nav aria-label="Main categories">
 <button class="navbtn active" onclick="filterProducts('all',this)">Home</button>
 <button class="navbtn" onclick="filterProducts('women',this)">Women</button>
 <button class="navbtn" onclick="filterProducts('men',this)">Men</button>
@@ -42,47 +97,226 @@ footer{background:var(--deep);color:#e9dfd2;text-align:center;padding:34px 18px;
 <button class="navbtn" onclick="filterProducts('shoes',this)">Shoes</button>
 <button class="navbtn" onclick="filterProducts('clothing',this)">Clothing</button>
 <button class="navbtn" onclick="filterProducts('skincare',this)">Skincare</button>
-</nav><button class="carttop" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Cart (<span id="cartCount">0</span>)</button></header>
-<section class="hero"><div class="hero-inner"><small>WELCOME TO MYSHOPPING</small><h1>Trendy Styles.<br>Better Prices.</h1><p>Shop Smart. Shop Easy. Discover clothing, shoes and everyday essentials selected for you.</p><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button></div></section>
-<main class="wrap" id="shop"><div class="eyebrow">Curated for you</div><h2 class="section-title">Featured Products</h2><p class="sub">Choose a category above to find exactly what you need.</p>
-<div class="filters"><button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button><button class="filter-btn" onclick="filterProducts('women',this)">Women</button><button class="filter-btn" onclick="filterProducts('men',this)">Men</button><button class="filter-btn" onclick="filterProducts('boys',this)">Boys / Kids</button><button class="filter-btn" onclick="filterProducts('clothing',this)">Clothing</button><button class="filter-btn" onclick="filterProducts('shoes',this)">Shoes</button><button class="filter-btn" onclick="filterProducts('skincare',this)">Skincare</button></div>
-<section class="products">
-<article class="product-card" data-categories="women shoes" id="product-loafers"><img class="zoomable" src="1797412141461.jpg" alt="Women's Chunky Platform Loafers"><div class="content"><span class="tag">WOMEN · SHOES</span><h3>Women's Chunky Platform Loafers</h3><p class="desc">Stylish chunky platform loafers.</p><div class="price">Rs. 7,199</div><button class="btn dark" onclick="addToCart('loafers')">Add to Cart +</button><button class="btn gold" onclick="buyNow('loafers')">Buy Now</button></div></article>
-<article class="product-card" data-categories="women clothing" id="product-mala-lawn"><img class="zoomable" src="dress-model.jpg" alt="Malai Lawn 3 Piece Dress for Women"><div class="content"><span class="tag">WOMEN · CLOTHING</span><h3>Malai Lawn 3 Piece Dress for Women</h3><p class="desc">Stitched Pakistani ladies suit with dupatta. Sizes: Medium / Large.</p><div class="price">Rs. 3,761</div><button class="btn dark" onclick="addToCart('dress')">Add to Cart +</button><button class="btn gold" onclick="buyNow('dress')">Buy Now</button></div></article>
-<article class="product-card" data-categories="women clothing" id="product-khaddar-black"><img class="zoomable" src="khaddar-main.jpg" alt="Printed Khaddar Ladies Suit"><div class="content"><span class="tag">WOMEN · CLOTHING</span><h3>Printed Khaddar Ladies 3-Piece Stitched Suit</h3><p class="desc">Black printed khaddar shirt, trouser and shawl.</p><div class="price">Rs. 8,259</div><button class="btn dark" onclick="addToCart('khaddar')">Add to Cart +</button><button class="btn gold" onclick="buyNow('khaddar')">Buy Now</button></div></article>
-<article class="product-card" data-categories="women shoes" id="product-pearl-flats"><img class="zoomable" src="pearl-flats-1.jpg" alt="Pearl Pearl Flats for Women"><div class="content"><span class="tag">WOMEN · SHOES</span><h3>Pearl Pearl Flats for Women – Elegant Sandal</h3><p class="desc">Elegant beige flats decorated with pearl detailing.</p><div class="price">Rs. 1,952</div><button class="btn dark" onclick="addToCart('pearl')">Add to Cart +</button><button class="btn gold" onclick="buyNow('pearl')">Buy Now</button></div></article>
-<article class="product-card" data-categories="boys clothing" id="product-boys-tracksuit"><img class="zoomable" src="boys-tracksuit-1.jpg" alt="Boy's Fleece Printed Tracksuit"><div class="content"><span class="tag">BOYS / KIDS · CLOTHING</span><h3>2 Pcs Boy's Fleece Printed Tracksuit</h3><p class="desc">Brown printed sweatshirt with black matching trousers.</p><div class="price">Rs. 2,070</div><button class="btn dark" onclick="addToCart('tracksuit')">Add to Cart +</button><button class="btn gold" onclick="buyNow('tracksuit')">Buy Now</button></div></article>
-<article class="product-card" data-categories="skincare" id="product-cerave-kit"><img class="zoomable" src="cerave-kit-1.jpg" alt="CeraVe Facial Kit"><div class="content"><span class="tag">SKINCARE</span><h3>CeraVe Facial Skincare Kit</h3><p class="desc">Skincare set for all skin types. Check product details and suitability before use.</p><div class="price">Rs. 2,010</div><button class="btn dark" onclick="addToCart('cerave')">Add to Cart +</button><button class="btn gold" onclick="buyNow('cerave')">Buy Now</button></div></article>
+</nav>
+<button class="carttop" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+<small>WELCOME TO MYSHOPPING</small>
+<h1>Trendy Styles.<br>Better Prices.</h1>
+<p>Shop Smart. Shop Easy. Discover clothing, shoes and everyday essentials selected for you.</p>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button>
+</div>
 </section>
-<section class="panel" id="cart"><h2 class="section-title">🛒 Your Shopping Cart</h2><div id="cartItems">Your cart is empty.</div><div class="total" id="total">Total: Rs. 0</div><button class="btn gold" onclick="openCheckout()" id="checkoutBtn" style="display:none">Proceed to Checkout</button></section>
-<section class="panel" id="checkout"><h2 class="section-title">Checkout</h2><p class="sub">Enter your delivery details.</p><form id="orderForm"><label>Full Name</label><input id="customerName" required placeholder="Your full name"><label>Mobile Number</label><input id="customerPhone" required type="tel" placeholder="03XXXXXXXXX"><label>City</label><input id="customerCity" required placeholder="Your city"><label>Complete Delivery Address</label><textarea id="customerAddress" required rows="3" placeholder="House number, street, area"></textarea><label>Payment Method</label><select id="paymentMethod" required><option value="">Select payment method</option><option value="COD">Cash on Delivery</option><option value="JazzCash">JazzCash</option><option value="Easypaisa">Easypaisa</option><option value="Bank Transfer">Bank Transfer</option></select><button class="btn gold" id="orderButton" type="submit">Place Order</button><p class="notice">Online payment gateway is not connected. Manual online payments must be verified separately.</p></form><p class="notice" id="message"></p></section></main>
-<footer><div class="logo">My<span>Shopping</span></div>Shop Smart, Shop Easy!<br>Delivery across Pakistan 🇵🇰<br><strong>Aapka Bharosa, Hamari Pehchan!</strong><br>© 2026 MyShopping. All rights reserved.</footer>
-<div class="overlay" id="thankYouPopup"><div class="popup"><div style="font-size:45px">🎉</div><h2>Order Successfully Placed!</h2><p><b>Thank You for Shopping with MyShopping!</b></p><p>Aapka order humein mil gaya hai. Hamari team jald aapse rabta karegi.</p><p>🚚 Delivery: 3–6 Days</p><button onclick="closeThankYouPopup()">Continue Shopping</button></div></div>
-<div class="lightbox" id="imageLightbox" onclick="closeLightbox()"><button type="button">Close ✕</button><img id="lightboxImage" src="" alt="Product enlarged"></div>
+
+<main class="wrap" id="shop">
+<div class="eyebrow">Curated for you</div>
+<h2 class="section-title">Our Products</h2>
+<p class="sub">Choose a category above to find exactly what you need.</p>
+
+<div class="filters">
+<button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
+<button class="filter-btn" onclick="filterProducts('women',this)">Women</button>
+<button class="filter-btn" onclick="filterProducts('men',this)">Men</button>
+<button class="filter-btn" onclick="filterProducts('boys',this)">Boys / Kids</button>
+<button class="filter-btn" onclick="filterProducts('clothing',this)">Clothing</button>
+<button class="filter-btn" onclick="filterProducts('shoes',this)">Shoes</button>
+<button class="filter-btn" onclick="filterProducts('skincare',this)">Skincare</button>
+</div>
+
+<section class="products" id="productGrid"></section>
+
+<section class="panel" id="cart">
+<h2 class="section-title">🛒 Your Shopping Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<div class="total" id="total">Total: Rs. 0</div>
+<button class="btn gold" onclick="openCheckout()" id="checkoutBtn" style="display:none">Proceed to Checkout</button>
+</section>
+
+<section class="panel" id="checkout">
+<h2 class="section-title">Checkout</h2>
+<p class="sub">Enter your delivery details.</p>
+<form id="orderForm">
+<label>Full Name</label>
+<input id="customerName" required placeholder="Your full name">
+<label>Mobile Number</label>
+<input id="customerPhone" required type="tel" placeholder="03XXXXXXXXX">
+<label>City</label>
+<input id="customerCity" required placeholder="Your city">
+<label>Complete Delivery Address</label>
+<textarea id="customerAddress" required rows="3" placeholder="House number, street, area"></textarea>
+<label>Payment Method</label>
+<select id="paymentMethod" required>
+<option value="">Select payment method</option>
+<option value="COD">Cash on Delivery</option>
+<option value="JazzCash">JazzCash</option>
+<option value="Easypaisa">Easypaisa</option>
+<option value="Bank Transfer">Bank Transfer</option>
+</select>
+<button class="btn gold" id="orderButton" type="submit">Place Order</button>
+<p class="notice">Online payment gateway is not connected. Manual online payments must be verified separately.</p>
+</form>
+<p class="notice" id="message"></p>
+</section>
+</main>
+
+<footer>
+<div class="logo">My<span>Shopping</span></div>
+Shop Smart, Shop Easy!<br>
+Delivery across Pakistan 🇵🇰<br>
+<strong>Aapka Bharosa, Hamari Pehchan!</strong><br>
+© 2026 MyShopping. All rights reserved.
+</footer>
+
+<div class="overlay" id="thankYouPopup">
+<div class="popup">
+<div style="font-size:45px">🎉</div>
+<h2>Order Successfully Placed!</h2>
+<p><b>Thank You for Shopping with MyShopping!</b></p>
+<p>Aapka order humein mil gaya hai. Hamari team jald aapse rabta karegi.</p>
+<p>🚚 Delivery: 3–6 Days</p>
+<button onclick="closeThankYouPopup()">Continue Shopping</button>
+</div>
+</div>
+
+<div class="lightbox" id="imageLightbox" onclick="closeLightbox()">
+<button type="button">Close ✕</button>
+<img id="lightboxImage" src="" alt="Product enlarged">
+</div>
+
 <script>
-const SUPABASE_URL="https://omidrzgmdgwxnrrdirom.supabase.co",SUPABASE_KEY="sb_publishable_CCeQWWK5mnFne2Kfo8nWTg_CiN6ZWT0";
+const SUPABASE_URL="https://omidrzgmdgwxnrrdirom.supabase.co";
+const SUPABASE_KEY="sb_publishable_CCeQWWK5mnFne2Kfo8nWTg_CiN6ZWT0";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const products={
-loafers:{id:"loafers",name:"Women's Chunky Platform Loafers",price:7199},
-dress:{id:"dress",name:"Malai Lawn 3 Piece Dress for Women",price:3761},
-khaddar:{id:"khaddar",name:"Printed Khaddar Ladies 3-Piece Stitched Suit",price:8259},
-pearl:{id:"pearl",name:"Pearl Pearl Flats for Women – Elegant Sandal",price:1952},
-tracksuit:{id:"tracksuit",name:"2 Pcs Boy's Fleece Printed Tracksuit",price:2070},
-cerave:{id:"cerave",name:"CeraVe Facial Skincare Kit",price:2010}
+loafers:{id:"loafers",name:"Women's Chunky Platform Loafers",price:7199,categories:"women shoes",image:"1797412077449.jpg",tag:"WOMEN · SHOES",desc:"Stylish chunky platform loafers."},
+dress:{id:"dress",name:"Malai Lawn 3 Piece Dress for Women",price:3761,categories:"women clothing",image:"dress-model.jpg",tag:"WOMEN · CLOTHING",desc:"Stitched Pakistani ladies suit with dupatta."},
+khaddar:{id:"khaddar",name:"Printed Khaddar Ladies 3-Piece Stitched Suit",price:8259,categories:"women clothing",image:"1797496706720.jpg",tag:"WOMEN · CLOTHING",desc:"Printed khaddar shirt, trouser and shawl."},
+tote:{id:"tote",name:"2-in-1 Women Beige Tote Bag Set",price:3370,categories:"women",image:"1797495901924.jpg",tag:"WOMEN · BAGS",desc:"Beige tote bag set with mini pouch and strap."},
+tshirt:{id:"tshirt",name:"Premium Quality Polyester T-Shirt",price:1007,categories:"men clothing",image:"1797496982220.jpg",tag:"MEN · CLOTHING",desc:"Premium polyester T-shirt, sizes Small to XXL."},
+blackSuit:{id:"blackSuit",name:"Black Cotton Heart Embroidered 2-Piece Set",price:3170,categories:"women clothing",image:"1797496270699.jpg",tag:"WOMEN · CLOTHING",desc:"Pure cotton shirt with embroidered trouser. Standard size."},
+pearl:{id:"pearl",name:"Pearl Pearl Flats for Women – Elegant Sandal",price:1952,categories:"women shoes",image:"1797496672128.jpg",tag:"WOMEN · SHOES",desc:"Elegant flats decorated with pearl detailing."},
+tracksuit:{id:"tracksuit",name:"2 Pcs Boy's Fleece Printed Tracksuit",price:2070,categories:"boys clothing",image:"1797496502177.jpg",tag:"BOYS / KIDS · CLOTHING",desc:"Printed fleece tracksuit for boys."},
+cerave:{id:"cerave",name:"CeraVe Facial Skincare Kit",price:2010,categories:"skincare",image:"1797496816107.jpg",tag:"SKINCARE",desc:"Skincare kit for all skin types. Check suitability before use."}
 };
+
 const cart=Object.fromEntries(Object.keys(products).map(k=>[k,0]));
+
 function money(n){return "Rs. "+Number(n).toLocaleString("en-PK")}
+
+function renderProducts(category="all"){
+const grid=document.getElementById("productGrid");
+grid.innerHTML="";
+Object.keys(products).forEach(k=>{
+const p=products[k];
+if(category!=="all"&&!p.categories.split(" ").includes(category))return;
+const card=document.createElement("article");
+card.className="product-card";
+card.dataset.categories=p.categories;
+card.innerHTML=`
+<img class="zoomable" src="${p.image}" alt="${p.name}" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div style=&quot;height:250px;display:grid;place-items:center;background:#f1ece3;color:#81766b;font:13px Arial&quot;>Product photo unavailable</div>')">
+<div class="content">
+<span class="tag">${p.tag}</span>
+<h3>${p.name}</h3>
+<p class="desc">${p.desc}</p>
+<div class="price">${money(p.price)}</div>
+<button class="btn dark" onclick="addToCart('${k}')">Add to Cart +</button>
+<button class="btn gold" onclick="buyNow('${k}')">Buy Now</button>
+</div>`;
+grid.appendChild(card);
+});
+document.querySelectorAll(".zoomable").forEach(img=>{
+img.addEventListener("click",()=>openLightbox(img.src,img.alt));
+});
+}
+
 function addToCart(id){cart[id]++;showCart();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
 function buyNow(id){if(cart[id]===0)cart[id]=1;showCart();openCheckout()}
 function changeQty(id,n){cart[id]=Math.max(0,cart[id]+n);showCart()}
-function showCart(){let qty=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=qty;let lines=Object.keys(cart).filter(k=>cart[k]>0).map(k=>`<div class="cart-line"><div><b>${products[k].name}</b><br>${money(products[k].price)} × ${cart[k]}</div><div><button class="qty-btn" onclick="changeQty('${k}',-1)">−</button> ${cart[k]} <button class="qty-btn" onclick="changeQty('${k}',1)">+</button></div></div>`).join("");document.getElementById("cartItems").innerHTML=lines||"Your cart is empty.";document.getElementById("total").textContent="Total: "+money(Object.keys(cart).reduce((s,k)=>s+cart[k]*products[k].price,0));document.getElementById("checkoutBtn").style.display=qty?"block":"none"}
-function openCheckout(){if(Object.values(cart).every(q=>q===0)){alert("Please add a product to your cart first.");return}document.getElementById("checkout").style.display="block";document.getElementById("checkout").scrollIntoView({behavior:"smooth"})}
-function filterProducts(category,button){document.querySelectorAll(".filter-btn,.navbtn").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");document.querySelectorAll(".product-card").forEach(card=>{let cats=card.dataset.categories.split(" ");card.style.display=category==="all"||cats.includes(category)?"":"none"});document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
-function openLightbox(src,alt){document.getElementById("lightboxImage").src=src;document.getElementById("lightboxImage").alt=alt;document.getElementById("imageLightbox").style.display="flex"}
+
+function showCart(){
+let qty=Object.values(cart).reduce((a,b)=>a+b,0);
+document.getElementById("cartCount").textContent=qty;
+let lines=Object.keys(cart).filter(k=>cart[k]>0).map(k=>`
+<div class="cart-line">
+<div><b>${products[k].name}</b><br>${money(products[k].price)} × ${cart[k]}</div>
+<div><button class="qty-btn" onclick="changeQty('${k}',-1)">−</button> ${cart[k]} <button class="qty-btn" onclick="changeQty('${k}',1)">+</button></div>
+</div>`).join("");
+document.getElementById("cartItems").innerHTML=lines||"Your cart is empty.";
+document.getElementById("total").textContent="Total: "+money(Object.keys(cart).reduce((s,k)=>s+cart[k]*products[k].price,0));
+document.getElementById("checkoutBtn").style.display=qty?"block":"none";
+}
+
+function openCheckout(){
+if(Object.values(cart).every(q=>q===0)){alert("Please add a product to your cart first.");return}
+document.getElementById("checkout").style.display="block";
+document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function filterProducts(category,button){
+document.querySelectorAll(".filter-btn,.navbtn").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+renderProducts(category);
+document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+function openLightbox(src,alt){
+document.getElementById("lightboxImage").src=src;
+document.getElementById("lightboxImage").alt=alt;
+document.getElementById("imageLightbox").style.display="flex";
+}
 function closeLightbox(){document.getElementById("imageLightbox").style.display="none"}
-document.querySelectorAll(".zoomable").forEach(img=>img.addEventListener("click",()=>openLightbox(img.src,img.alt)));
 document.getElementById("imageLightbox").querySelector("button").addEventListener("click",closeLightbox);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});
-document.getElementById("orderForm").addEventListener("submit",async function(e){e.preventDefault();if(Object.values(cart).every(q=>q===0)){alert("Please add a product to your cart first.");return}const btn=document.getElementById("orderButton"),msg=document.getElementById("message");btn.disabled=true;btn.textContent="Placing order...";msg.textContent="";const items=Object.keys(cart).filter(k=>cart[k]>0).map(k=>({product_id:products[k].id,name:products[k].name,price:products[k].price,quantity:cart[k]}));const details={customer_name:document.getElementById("customerName").value.trim(),customer_phone:document.getElementById("customerPhone").value.trim(),customer_city:document.getElementById("customerCity").value.trim(),customer_address:document.getElementById("customerAddress").value.trim(),items,total_amount:items.reduce((s,x)=>s+x.price*x.quantity,0),payment_method:document.getElementById("paymentMethod").value,status:"pending"};try{const {error}=await db.from("orders").insert([details]);if(error)throw error;try{await emailjs.send("service_eouel1p","template_opvjram",{customer_name:details.customer_name,customer_phone:details.customer_phone,customer_city:details.customer_city,customer_address:details.customer_address,order_items:items.map(x=>x.name+" x "+x.quantity).join(", "),total_amount:details.total_amount,payment_method:details.payment_method})}catch(err){console.error("Email notification failed:",err)}document.getElementById("thankYouPopup").style.display="flex";Object.keys(cart).forEach(k=>cart[k]=0);showCart();this.reset();msg.textContent="Your order has been received. Our team will contact you soon."}catch(err){console.error(err);msg.textContent="Order Error: "+err.message}btn.disabled=false;btn.textContent="Place Order"});
-function closeThankYouPopup(){document.getElementById("thankYouPopup").style.display="none"}showCart();
-</script></body></html>
+
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+e.preventDefault();
+if(Object.values(cart).every(q=>q===0)){alert("Please add a product to your cart first.");return}
+const btn=document.getElementById("orderButton");
+const msg=document.getElementById("message");
+btn.disabled=true;btn.textContent="Placing order...";msg.textContent="";
+const items=Object.keys(cart).filter(k=>cart[k]>0).map(k=>({
+product_id:products[k].id,name:products[k].name,price:products[k].price,quantity:cart[k]
+}));
+const details={
+customer_name:document.getElementById("customerName").value.trim(),
+customer_phone:document.getElementById("customerPhone").value.trim(),
+customer_city:document.getElementById("customerCity").value.trim(),
+customer_address:document.getElementById("customerAddress").value.trim(),
+items,
+total_amount:items.reduce((s,x)=>s+x.price*x.quantity,0),
+payment_method:document.getElementById("paymentMethod").value,
+status:"pending"
+};
+try{
+const {error}=await db.from("orders").insert([details]);
+if(error)throw error;
+try{
+await emailjs.send("service_eouel1p","template_opvjram",{
+customer_name:details.customer_name,
+customer_phone:details.customer_phone,
+customer_city:details.customer_city,
+customer_address:details.customer_address,
+order_items:items.map(x=>x.name+" x "+x.quantity).join(", "),
+total_amount:details.total_amount,
+payment_method:details.payment_method
+});
+}catch(err){console.error("Email notification failed:",err)}
+document.getElementById("thankYouPopup").style.display="flex";
+Object.keys(cart).forEach(k=>cart[k]=0);
+showCart();this.reset();
+msg.textContent="Your order has been received. Our team will contact you soon.";
+}catch(err){
+console.error(err);msg.textContent="Order Error: "+err.message;
+}
+btn.disabled=false;btn.textContent="Place Order";
+});
+
+function closeThankYouPopup(){document.getElementById("thankYouPopup").style.display="none"}
+renderProducts();
+showCart();
+</script>
+</body>
+</html>
