@@ -246,6 +246,16 @@ img.addEventListener("click",()=>openLightbox(img.src,img.alt));
 
 function addToCart(id){cart[id]++;showCart();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
 function buyNow(id){if(cart[id]===0)cart[id]=1;showCart();openCheckout()}
+  function shareProduct(id){
+const p=products[id];
+const url=window.location.href.split('#')[0];
+const text=p.name+" - "+money(p.price)+"\nMyShopping Pakistan\n"+url;
+if(navigator.share){
+navigator.share({title:p.name,text:text,url:url}).catch(()=>{});
+}else{
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+  }
 function changeQty(id,n){cart[id]=Math.max(0,cart[id]+n);showCart()}
 
 function showCart(){
