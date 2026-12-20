@@ -246,7 +246,6 @@ img.addEventListener("click",()=>openLightbox(img.src,img.alt));
 
 function addToCart(id){cart[id]++;showCart();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
 function buyNow(id){if(cart[id]===0)cart[id]=1;showCart();openCheckout()}
-  function shareProduct(id){ 
     async function shareProduct(id){
 const p=products[id];
 const url=new URL(p.image,window.location.href).href;
