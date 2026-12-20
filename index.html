@@ -249,7 +249,7 @@ function buyNow(id){if(cart[id]===0)cart[id]=1;showCart();openCheckout()}
     async function shareProduct(id){
 const p=products[id];
 const url=new URL(p.image,window.location.href).href;
-const text=p.name+" - "+money(p.price)+"\nMyShopping Pakistan";
+const text=p.name+" - "+money(p.price)+"\nMyShopping Pakistan\n"+window.location.href.split('#')[0];
 
 try{
 const response=await fetch(url);
