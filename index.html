@@ -275,8 +275,11 @@ url:pageUrl
 }
 }catch(err){
 if(err.name!=="AbortError"){
-window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
-}
+await navigator.share({
+title:p.name,
+text:text,
+url:pageUrl
+});
 }
 }
 function changeQty(id,n){cart[id]=Math.max(0,cart[id]+n);showCart()}
