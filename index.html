@@ -249,6 +249,7 @@ img.addEventListener("click",()=>openLightbox(img.src,img.alt));
 function addToCart(id){cart[id]++;showCart();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
 function buyNow(id){if(cart[id]===0)cart[id]=1;showCart();openCheckout()}
  
+
 async function shareProduct(id){
 const p=products[id];
 const pageUrl=window.location.href.split('#')[0];
@@ -257,6 +258,8 @@ const text=p.name+" - "+money(p.price)+"\nMyShopping Pakistan\n"+pageUrl;
 
 try{
 const response=await fetch(imageUrl);
+if(!response.ok) throw new Error("Image not available");
+
 const blob=await response.blob();
 const file=new File([blob],p.image.split("/").pop(),{type:blob.type});
 
@@ -266,22 +269,27 @@ title:p.name,
 text:text,
 files:[file]
 });
-}else{
+return;
+}
+}catch(err){
+if(err.name==="AbortError") return;
+}
+
+if(navigator.share){
+try{
 await navigator.share({
 title:p.name,
 text:text,
 url:pageUrl
 });
-}
 }catch(err){
 if(err.name!=="AbortError"){
-await navigator.share({
-title:p.name,
-text:text,
-url:pageUrl
+alert("Sharing failed. Please try again.");
 }
 }
 }
+}
+
   
 function changeQty(id,n){cart[id]=Math.max(0,cart[id]+n);showCart()}
 
