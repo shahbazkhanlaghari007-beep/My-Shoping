@@ -248,26 +248,38 @@ img.addEventListener("click",()=>openLightbox(img.src,img.alt));
 
 function addToCart(id){cart[id]++;showCart();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
 function buyNow(id){if(cart[id]===0)cart[id]=1;showCart();openCheckout()}
-    async function shareProduct(id){
+ 
+async function shareProduct(id){
 const p=products[id];
-const url=new URL(p.image,window.location.href).href;
-const text=p.name+" - "+money(p.price)+"\nMyShopping Pakistan\n"+window.location.href.split('#')[0];
+const pageUrl=window.location.href.split('#')[0];
+const imageUrl=new URL(p.image,window.location.href).href;
+const text=p.name+" - "+money(p.price)+"\nMyShopping Pakistan\n"+pageUrl;
 
 try{
-const response=await fetch(url);
+const response=await fetch(imageUrl);
 const blob=await response.blob();
 const file=new File([blob],p.image.split("/").pop(),{type:blob.type});
+
 if(navigator.canShare && navigator.canShare({files:[file]})){
-await navigator.share({title:p.name,text:text,files:[file]});
+await navigator.share({
+title:p.name,
+text:text,
+files:[file]
+});
 }else{
-await navigator.share({title:p.name,text:text+"\n"+url,url:url});
+await navigator.share({
+title:p.name,
+text:text,
+url:pageUrl
+});
 }
 }catch(err){
 if(err.name!=="AbortError"){
-window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank");
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 }
 }
-    }
+}
+
 function changeQty(id,n){cart[id]=Math.max(0,cart[id]+n);showCart()}
 
 function showCart(){
